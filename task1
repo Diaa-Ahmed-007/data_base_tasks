@@ -1,1 +1,38 @@
-task1
+CREATE TABLE Manger(id NUMBER(3) NOT NULL,
+name VARCHAR2(50),
+age NUMBER(3),
+birth_date DATE ,
+address VARCHAR2(200)
+)
+
+ALTER TABLE MANGER 
+DROP COLUMN address
+
+ALTER TABLE MANGER 
+ADD ( 
+	city_address VARCHAR2(100) ,
+	street VARCHAR2(100)
+)
+
+ALTER TABLE MANGER 
+RENAME COLUMN name TO full_name
+
+
+
+ALTER TABLE Manger READ ONLY;
+
+
+
+CREATE TABLE Owner AS
+SELECT id, full_name AS name, birth_date
+FROM Manger
+WHERE 1 = 2;
+
+RENAME Manger TO Master;
+
+
+ALTER TABLE Master READ WRITE;
+
+DROP TABLE Master;
+
+DROP TABLE Owner;
